@@ -17,7 +17,7 @@
 
 namespace pu::ui::elm
 {
-    constexpr u64 TouchPseudoKey = HidNpadButton_29;
+    constexpr u64 TouchPseudoKey = HidGestureType_Touch;
 
     class Toggle : public Element
     {
@@ -41,7 +41,7 @@ namespace pu::ui::elm
             void SetKey(u64 Key);
             bool IsChecked();
             void OnRender(render::Renderer::Ref &Drawer, i32 X, i32 Y);
-            void OnInput(u64 Down, u64 Up, u64 Held, Touch Pos);
+            void OnInput(u64 Down, u64 Up, u64 Held, TouchPoint Pos);
         private:
             String cnt;
             i32 x;

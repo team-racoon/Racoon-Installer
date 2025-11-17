@@ -13,9 +13,12 @@
 #include "util/lang.hpp"
 #include "ui/instPage.hpp"
 #include "sigInstall.hpp"
+#include "ui_Types.hpp"
 
 namespace inst::ui {
     extern MainApplication *mainApp;
+
+    TouchPoint touch_prev = {};
 
     std::vector<std::string> languageStrings = {"English", "日本語", "Français", "Deutsch", "Italiano", "Русский"};
 
@@ -147,116 +150,121 @@ namespace inst::ui {
         this->menu->AddItem(creditsOption);
     }
 
-    void optionsPage::onInput(u64 Down, u64 Up, u64 Held, pu::ui::Touch Pos) {
+    void optionsPage::onInput(u64 Down, u64 Up, u64 Held, pu::ui::TouchPoint Pos) {
         if (Down & HidNpadButton_B) {
             mainApp->LoadLayout(mainApp->mainPage);
         }
-        if ((Down & HidNpadButton_A) || (Up & TouchPseudoKey)) {
+        if ((Down & HidNpadButton_A) || !Pos.IsEmpty()) {
             std::string keyboardResult;
             int rc;
             std::vector<std::string> downloadUrl;
             std::vector<pu::String> languageList;
-            switch (this->menu->GetSelectedIndex()) {
-                case 0:
-                    inst::config::ignoreReqVers = !inst::config::ignoreReqVers;
-                    inst::config::setConfig();
-                    this->setMenuText();
-                    break;
-                case 1:
-                    if (inst::config::validateNCAs) {
-                        if (inst::ui::mainApp->CreateShowDialog("options.nca_warn.title"_lang, "options.nca_warn.desc"_lang, {"common.cancel"_lang, "options.nca_warn.opt1"_lang}, false) == 1) inst::config::validateNCAs = false;
-                    } else inst::config::validateNCAs = true;
-                    inst::config::setConfig();
-                    this->setMenuText();
-                    break;
-                case 2:
-                    inst::config::overClock = !inst::config::overClock;
-                    inst::config::setConfig();
-                    this->setMenuText();
-                    break;
-                case 3:
-                    inst::config::deletePrompt = !inst::config::deletePrompt;
-                    inst::config::setConfig();
-                    this->setMenuText();
-                    break;
-                case 4:
-                    inst::config::autoUpdate = !inst::config::autoUpdate;
-                    inst::config::setConfig();
-                    this->setMenuText();
-                    break;
-                case 5:
-                    if (inst::config::useSound) {
-                        inst::config::useSound = false;
-                    }
-                    else {
-                        inst::config::useSound = true;
-                    }
-                    this->setMenuText();
-                    inst::config::setConfig();
-                    break;
-                
-                case 6:
-                    sigPatchesMenuItem_Click();
-                    break;
-                // case 8:
-                //     keyboardResult = inst::util::softwareKeyboard("options.sig_hint"_lang, inst::config::sigPatchesUrl.c_str(), 500);
-                //     if (keyboardResult.size() > 0) {
-                //         inst::config::sigPatchesUrl = keyboardResult;
-                //         inst::config::setConfig();
-                //         this->setMenuText();
-                //     }
-                //     break;
-                case 7:
-                    for (size_t i = 0; i < languageStrings.size(); i++)
-                    {
-                        languageList.push_back(pu::String(languageStrings[i]));
-                    };
-                    languageList.push_back(pu::String("options.language.system_language"_lang));
-                    rc = inst::ui::mainApp->CreateShowDialog("options.language.title"_lang, "options.language.desc"_lang, languageList, false);
-                    if (rc == -1) break;
-                    switch(rc) {
-                        case 0:
-                            inst::config::languageSetting = 1;
-                            break;
-                        case 1:
-                            inst::config::languageSetting = 0;
-                            break;
-                        case 2:
-                            inst::config::languageSetting = 2;
-                            break;
-                        case 3:
-                            inst::config::languageSetting = 3;
-                            break;
-                        case 4:
-                            inst::config::languageSetting = 4;
-                            break;
-                        case 5:
-                            inst::config::languageSetting = 10;
-                            break;
-                        default:
-                            inst::config::languageSetting = 99;
-                    }
-                    inst::config::setConfig();
-                    mainApp->FadeOut();
-                    mainApp->Close();
-                    break;
-                case 8:
-                    if (inst::util::getIPAddress() == "1.0.0.127") {
-                        inst::ui::mainApp->CreateShowDialog("main.net.title"_lang, "main.net.desc"_lang, {"common.ok"_lang}, true);
+            const i32 optionSelected = this->menu->GetSelectedIndex();
+            const i32 pos_y = optionSelected * 56 + 156;
+            if( (Down & HidNpadButton_A) || ( Pos.HitsRegion(0, pos_y, 1280, 56) && Pos.x != touch_prev.x && Pos.y != touch_prev.y)){
+                switch (optionSelected) {
+                    case 0:
+                        inst::config::ignoreReqVers = !inst::config::ignoreReqVers;
+                        inst::config::setConfig();
+                        this->setMenuText();
                         break;
-                    }
-                    downloadUrl = inst::util::checkForAppUpdate();
-                    if (!downloadUrl.size()) {
-                        mainApp->CreateShowDialog("options.update.title_check_fail"_lang, "options.update.desc_check_fail"_lang, {"common.ok"_lang}, false);
+                    case 1:
+                        if (inst::config::validateNCAs) {
+                            if (inst::ui::mainApp->CreateShowDialog("options.nca_warn.title"_lang, "options.nca_warn.desc"_lang, {"common.cancel"_lang, "options.nca_warn.opt1"_lang}, false) == 1) inst::config::validateNCAs = false;
+                        } else inst::config::validateNCAs = true;
+                        inst::config::setConfig();
+                        this->setMenuText();
                         break;
-                    }
-                    this->askToUpdate(downloadUrl);
-                    break;
-                case 9:
-                    inst::ui::mainApp->CreateShowDialog("options.credits.title"_lang, "options.credits.desc"_lang, {"common.close"_lang}, true);
-                    break;
-                default:
-                    break;
+                    case 2:
+                        inst::config::overClock = !inst::config::overClock;
+                        inst::config::setConfig();
+                        this->setMenuText();
+                        break;
+                    case 3:
+                        inst::config::deletePrompt = !inst::config::deletePrompt;
+                        inst::config::setConfig();
+                        this->setMenuText();
+                        break;
+                    case 4:
+                        inst::config::autoUpdate = !inst::config::autoUpdate;
+                        inst::config::setConfig();
+                        this->setMenuText();
+                        break;
+                    case 5:
+                        if (inst::config::useSound) {
+                            inst::config::useSound = false;
+                        }
+                        else {
+                            inst::config::useSound = true;
+                        }
+                        this->setMenuText();
+                        inst::config::setConfig();
+                        break;
+                    
+                    case 6:
+                        sigPatchesMenuItem_Click();
+                        break;
+                    // case 8:
+                    //     keyboardResult = inst::util::softwareKeyboard("options.sig_hint"_lang, inst::config::sigPatchesUrl.c_str(), 500);
+                    //     if (keyboardResult.size() > 0) {
+                    //         inst::config::sigPatchesUrl = keyboardResult;
+                    //         inst::config::setConfig();
+                    //         this->setMenuText();
+                    //     }
+                    //     break;
+                    case 7:
+                        for (size_t i = 0; i < languageStrings.size(); i++)
+                        {
+                            languageList.push_back(pu::String(languageStrings[i]));
+                        };
+                        languageList.push_back(pu::String("options.language.system_language"_lang));
+                        rc = inst::ui::mainApp->CreateShowDialog("options.language.title"_lang, "options.language.desc"_lang, languageList, false);
+                        if (rc == -1) break;
+                        switch(rc) {
+                            case 0:
+                                inst::config::languageSetting = 1;
+                                break;
+                            case 1:
+                                inst::config::languageSetting = 0;
+                                break;
+                            case 2:
+                                inst::config::languageSetting = 2;
+                                break;
+                            case 3:
+                                inst::config::languageSetting = 3;
+                                break;
+                            case 4:
+                                inst::config::languageSetting = 4;
+                                break;
+                            case 5:
+                                inst::config::languageSetting = 10;
+                                break;
+                            default:
+                                inst::config::languageSetting = 99;
+                        }
+                        inst::config::setConfig();
+                        mainApp->FadeOut();
+                        mainApp->Close();
+                        break;
+                    case 8:
+                        if (inst::util::getIPAddress() == "1.0.0.127") {
+                            inst::ui::mainApp->CreateShowDialog("main.net.title"_lang, "main.net.desc"_lang, {"common.ok"_lang}, true);
+                            break;
+                        }
+                        downloadUrl = inst::util::checkForAppUpdate();
+                        if (!downloadUrl.size()) {
+                            mainApp->CreateShowDialog("options.update.title_check_fail"_lang, "options.update.desc_check_fail"_lang, {"common.ok"_lang}, false);
+                            break;
+                        }
+                        this->askToUpdate(downloadUrl);
+                        break;
+                    case 9:
+                        inst::ui::mainApp->CreateShowDialog("options.credits.title"_lang, "options.credits.desc"_lang, {"common.close"_lang}, true);
+                        break;
+                    default:
+                        break;
+                }
+                touch_prev = Pos;
             }
         }
     }

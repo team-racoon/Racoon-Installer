@@ -25,23 +25,23 @@ namespace pu::ui
             ~Layout();
 
             bool HasChilds();
-            void SetOnInput(std::function<void(u64 Down, u64 Up, u64 Held, Touch Pos)> Callback);
-            std::function<void(u64 Down, u64 Up, u64 Held, Touch Pos)> GetOnInput();
+            void SetOnInput(std::function<void(u64 Down, u64 Up, u64 Held, TouchPoint Pos)> Callback);
+            std::function<void(u64 Down, u64 Up, u64 Held, TouchPoint Pos)> GetOnInput();
             void AddThread(std::function<void()> Callback);
             std::vector<std::function<void()>> GetAllThreads();
             void SetBackgroundImage(std::string Path);
             void SetBackgroundColor(Color Color);
-            void SimulateTouch(Touch Custom);
-            Touch GetSimulatedTouch();
+            void SimulateTouch(TouchPoint Custom);
+            TouchPoint GetSimulatedTouch();
             sdl2::Texture GetBackgroundImageTexture();
             Color GetBackgroundColor();
             bool HasBackgroundImage();
         private:
             bool hasimage;
             Color overbgcolor;
-            Touch simtouch;
+            TouchPoint simtouch;
             sdl2::Texture overbgtex;
-            std::function<void(u64, u64, u64, Touch)> onipt;
+            std::function<void(u64, u64, u64, TouchPoint)> onipt;
             std::vector<std::function<void()>> thds;
     };
 }

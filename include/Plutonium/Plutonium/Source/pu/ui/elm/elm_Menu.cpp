@@ -331,7 +331,7 @@ namespace pu::ui::elm
         }
     }
 
-    void Menu::OnInput(u64 Down, u64 Up, u64 Held, Touch Pos)
+    void Menu::OnInput(u64 Down, u64 Up, u64 Held, TouchPoint Pos)
     {
         if(itms.empty()) return;
         if(basestatus == 1)
@@ -354,7 +354,7 @@ namespace pu::ui::elm
             if((its + this->fisel) > this->itms.size()) its = this->itms.size() - this->fisel;
             for(i32 i = this->fisel; i < (this->fisel + its); i++)
             {
-                if(((cx + cw) > Pos.X) && (Pos.X > cx) && ((cy + ch) > Pos.Y) && (Pos.Y > cy))
+                if(((cx + cw) > Pos.x) && (Pos.x > cx) && ((cy + ch) > Pos.y) && (Pos.y > cy))
                 {
                     this->dtouch = true;
                     this->previsel = this->isel;

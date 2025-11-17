@@ -11,7 +11,7 @@ namespace inst::ui {
             PU_SMART_CTOR(sdInstPage)
             pu::ui::elm::Menu::Ref menu;
             void startInstall();
-            void onInput(u64 Down, u64 Up, u64 Held, pu::ui::Touch Pos);
+            void onInput(u64 Down, u64 Up, u64 Held, pu::ui::TouchPoint Pos);
             TextBlock::Ref pageInfoText;
             void drawMenuItems(bool clearItems, std::filesystem::path ourPath);
         private:

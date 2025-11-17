@@ -137,7 +137,7 @@ namespace inst::ui {
         nspInstStuff_B::installNspFromFile(this->selectedTitles, dialogResult);
     }
 
-    void HDInstPage::onInput(u64 Down, u64 Up, u64 Held, pu::ui::Touch Pos) {
+    void HDInstPage::onInput(u64 Down, u64 Up, u64 Held, pu::ui::TouchPoint Pos) {
         if (Down & HidNpadButton_B) {
             mainApp->LoadLayout(mainApp->mainPage);
         }

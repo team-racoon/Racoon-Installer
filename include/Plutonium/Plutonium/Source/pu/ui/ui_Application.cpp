@@ -7,7 +7,7 @@ namespace pu::ui
         this->rend = Renderer;
         this->rend->Initialize();
         this->show = false;
-        this->cbipt = [&](u64,u64,u64,Touch){};
+        this->cbipt = [&](u64,u64,u64,TouchPoint){};
         this->rover = false;
         this->ovl = nullptr;
         this->closefact = false;
@@ -36,7 +36,7 @@ namespace pu::ui
         this->thds.push_back(Callback);
     }
 
-    void Application::SetOnInput(std::function<void(u64 Down, u64 Up, u64 Held, Touch Pos)> Callback)
+    void Application::SetOnInput(std::function<void(u64 Down, u64 Up, u64 Held, TouchPoint Pos)> Callback)
     {
         this->cbipt = Callback;
     }
@@ -166,12 +166,9 @@ namespace pu::ui
         const auto h = this->GetButtonsHeld();
 
         const auto tch_state = this->GetTouchState();
-        auto tch = Touch::Empty;
+        TouchPoint tch = {};
         if(tch_state.count > 0) {
-            tch = {
-                .X = static_cast<i32>(tch_state.touches[0].x),
-                .Y = static_cast<i32>(tch_state.touches[0].y)
-            };
+            tch = { tch_state.touches[0].x, tch_state.touches[0].y };
         }
         auto simtch = this->lyt->GetSimulatedTouch();
         if(!simtch.IsEmpty()) {

@@ -143,7 +143,7 @@ namespace pu::ui::elm
         Drawer->RenderTexture(this->ntex, tx, ty);
     }
 
-    void Button::OnInput(u64 Down, u64 Up, u64 Held, Touch Pos)
+    void Button::OnInput(u64 Down, u64 Up, u64 Held, TouchPoint Pos)
     {
         if(this->hover)
         {
@@ -158,7 +158,7 @@ namespace pu::ui::elm
         {
             if(!Pos.IsEmpty())
             {
-                if((Pos.X >= x) && (Pos.X < (x + w)) && (Pos.Y >= y) && (Pos.Y < (y + h)))
+                if((Pos.x >= x) && (Pos.x < (x + w)) && (Pos.y >= y) && (Pos.y < (y + h)))
                 {
                     this->hover = true;
                     this->hoverfact = 0;

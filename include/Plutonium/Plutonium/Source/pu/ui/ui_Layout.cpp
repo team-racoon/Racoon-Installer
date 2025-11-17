@@ -4,7 +4,7 @@ namespace pu::ui
 {
     Layout::Layout() : Container(0, 0, 1280, 720)
     {
-        this->onipt = [&](u64,u64,u64,Touch){};
+        this->onipt = [&](u64,u64,u64,TouchPoint){};
         this->hasimage = false;
         this->overbgtex = nullptr;
         this->overbgcolor = Color(225, 225, 225, 255);
@@ -20,12 +20,12 @@ namespace pu::ui
         return !this->elms.empty();
     }
 
-    void Layout::SetOnInput(std::function<void(u64 Down, u64 Up, u64 Held, Touch Pos)> Callback)
+    void Layout::SetOnInput(std::function<void(u64 Down, u64 Up, u64 Held, TouchPoint Pos)> Callback)
     {
         this->onipt = Callback;
     }
 
-    std::function<void(u64 Down, u64 Up, u64 Held, Touch Pos)> Layout::GetOnInput()
+    std::function<void(u64 Down, u64 Up, u64 Held, TouchPoint Pos)> Layout::GetOnInput()
     {
         return this->onipt;
     }
@@ -54,15 +54,15 @@ namespace pu::ui
         this->overbgcolor = Color;
     }
 
-    void Layout::SimulateTouch(Touch Custom)
+    void Layout::SimulateTouch(TouchPoint Custom)
     {
         this->simtouch = Custom;
     }
 
-    Touch Layout::GetSimulatedTouch()
+    TouchPoint Layout::GetSimulatedTouch()
     {
-        Touch simcpy = this->simtouch;
-        this->simtouch = Touch::Empty;
+        TouchPoint simcpy = this->simtouch;
+        this->simtouch = TouchPoint.isEmpty();
         return simcpy; // Getting simulated touch resets it
     }
 

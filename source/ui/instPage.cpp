@@ -63,6 +63,6 @@ namespace inst::ui {
         mainApp->CallForRender();
     }
 
-    void instPage::onInput(u64 Down, u64 Up, u64 Held, pu::ui::Touch Pos) {
+    void instPage::onInput(u64 Down, u64 Up, u64 Held, pu::ui::TouchPoint Pos) {
     }
 }

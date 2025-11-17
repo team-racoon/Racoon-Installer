@@ -133,7 +133,7 @@ namespace pu::ui::elm
         Drawer->RenderTexture(this->ntex, tx, ty);
     }
 
-    void Toggle::OnInput(u64 Down, u64 Up, u64 Held, Touch Pos)
+    void Toggle::OnInput(u64 Down, u64 Up, u64 Held, TouchPoint Pos)
     {
         if((Down & this->key) || ((this->key == TouchPseudoKey) && !Pos.IsEmpty())) this->checked = !this->checked;
     }

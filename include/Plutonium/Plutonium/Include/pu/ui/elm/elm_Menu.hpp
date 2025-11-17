@@ -78,7 +78,7 @@ namespace pu::ui::elm
             i32 GetSelectedIndex();
             void SetSelectedIndex(i32 Index);
             void OnRender(render::Renderer::Ref &Drawer, i32 X, i32 Y);
-            void OnInput(u64 Down, u64 Up, u64 Held, Touch Pos);
+            void OnInput(u64 Down, u64 Up, u64 Held, TouchPoint Pos);
         private:
             void ReloadItemRenders();
             bool dtouch;

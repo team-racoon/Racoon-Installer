@@ -135,7 +135,7 @@ namespace usbInstStuff {
         }
         catch (std::exception& e) {
             LOG_DEBUG("Failed to install");
-            LOG_DEBUG("%s", e.what());
+            LOG_DEBUG("%s", e.what(), );
             fprintf(stdout, "%s", e.what());
             inst::ui::instPage::setInstInfoText("inst.info_page.failed"_lang + fileNames[fileItr]);
             inst::ui::instPage::setInstBarPerc(0);

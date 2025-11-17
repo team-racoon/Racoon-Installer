@@ -16,7 +16,8 @@ namespace inst::ui {
     extern MainApplication *mainApp;
     bool appletFinished = false;
     bool updateFinished = false;
-
+    const u16 item_height = 94;
+    const u16 menu_pos_y = 95; 
     void showFreeSpace(){
         std::vector<std::string> values = inst::util::mathstuff();
         std::string sdsize2 = values[0];
@@ -65,7 +66,7 @@ namespace inst::ui {
         this->appVersionText->SetColor(WHITE);
         this->butText = TextBlock::New(10, 678, "main.buttons"_lang);
         this->butText->SetColor(WHITE);
-        this->optionMenu = pu::ui::elm::Menu::New(0, 95, 1280, TRANSPARENT, 94, 6);
+        this->optionMenu = pu::ui::elm::Menu::New(0, menu_pos_y, 1280, TRANSPARENT, item_height, 6);
         this->optionMenu->SetOnFocusColor(TRANSPARENT_LIGHTER);
         this->optionMenu->SetScrollbarColor(TRANSPARENT_LIGHTER);
         this->installMenuItem = pu::ui::elm::MenuItem::New("main.menu.sd"_lang);
@@ -149,33 +150,37 @@ namespace inst::ui {
         mainApp->LoadLayout(mainApp->optionspage);
     }
 
-    void MainPage::onInput(u64 Down, u64 Up, u64 Held, pu::ui::Touch Pos) {
+    void MainPage::onInput(u64 Down, u64 Up, u64 Held, pu::ui::TouchPoint Pos) {
         if (((Down & HidNpadButton_Plus) || (Down & HidNpadButton_Minus) || (Down & HidNpadButton_B)) && mainApp->IsShown()) {
             mainApp->FadeOut();
             mainApp->Close();
         }
-        if ((Down & HidNpadButton_A) || (Up & TouchPseudoKey)) {
-            switch (this->optionMenu->GetSelectedIndex()) {
-                case 0:
-                    this->installMenuItem_Click();
-                    break;
-                case 1:
-                    this->netInstallMenuItem_Click();
-                    break;
-                case 2:
-                    MainPage::usbInstallMenuItem_Click();
-                    break;
-                case 3:
-                    MainPage::hddInstallMenuItem_Click();
-                    break;
-                case 4:
-                    MainPage::settingsMenuItem_Click();
-                    break;
-                case 5:
-                    MainPage::exitMenuItem_Click();
-                    break;
-                default:
-                    break;
+        if ( (Down & HidNpadButton_A) || !Pos.IsEmpty() ) {
+            const i32 optionSelected = this->optionMenu->GetSelectedIndex();
+            const i32 pos_y = optionSelected * item_height + menu_pos_y;
+            if( (Down & HidNpadButton_A) || Pos.HitsRegion(0, pos_y, 1280, item_height)){
+                switch (optionSelected) {
+                    case 0:
+                        this->installMenuItem_Click();
+                        break;
+                    case 1:
+                        this->netInstallMenuItem_Click();
+                        break;
+                    case 2:
+                        MainPage::usbInstallMenuItem_Click();
+                        break;
+                    case 3:
+                        MainPage::hddInstallMenuItem_Click();
+                        break;
+                    case 4:
+                        MainPage::settingsMenuItem_Click();
+                        break;
+                    case 5:
+                        MainPage::exitMenuItem_Click();
+                        break;
+                    default:
+                        break;
+                }
             }
         }
         
@@ -189,5 +194,6 @@ namespace inst::ui {
         if (Down & HidNpadButton_Y) {
         		showFreeSpace();
         }
+        // inst::touch::updateTime();
     }
 }

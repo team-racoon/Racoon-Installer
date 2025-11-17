@@ -10,7 +10,7 @@ namespace inst::ui {
             PU_SMART_CTOR(usbInstPage)
             void startInstall();
             void startUsb();
-            void onInput(u64 Down, u64 Up, u64 Held, pu::ui::Touch Pos);
+            void onInput(u64 Down, u64 Up, u64 Held, pu::ui::TouchPoint Pos);
             TextBlock::Ref pageInfoText;
         private:
             std::vector<std::string> ourTitles;
